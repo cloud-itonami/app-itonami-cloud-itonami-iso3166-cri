@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-cri
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.crimarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-cri")
+  (:iri-base "https://itonami.cloud/ns/cri-market-entry-compliance#")
+
+  (class :cri-market-entry-compliance/OperatorEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:cri-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :cri-market-entry-compliance/entityId)
+    (:required [:cri-market-entry-compliance/entityId :cri-market-entry-compliance/legalName :cri-market-entry-compliance/cedulaJuridica :cri-market-entry-compliance/registrationType :cri-market-entry-compliance/incorporationDate :cri-market-entry-compliance/isActive])
+    (:invariant "An OperatorEntity must have a non-empty cedulaJuridica and isActive must be true before any registration can be filed.")
+    (:meaning "governed-entity"))
+
+  (class :cri-market-entry-compliance/ProcurementRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:cri-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :cri-market-entry-compliance/registrationId)
+    (:required [:cri-market-entry-compliance/registrationId :cri-market-entry-compliance/status :cri-market-entry-compliance/submittedAt :cri-market-entry-compliance/reviewedAt :cri-market-entry-compliance/complianceScore :cri-market-entry-compliance/isValid :cri-market-entry-compliance/entityId])
+    (:invariant "A ProcurementRegistration cannot transition to approved status unless all five ComplianceChecks have result=pass.")
+    (:meaning "governed-artifact"))
+
+  (class :cri-market-entry-compliance/TaxRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:cri-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :cri-market-entry-compliance/taxRegId)
+    (:required [:cri-market-entry-compliance/taxRegId :cri-market-entry-compliance/registryBody :cri-market-entry-compliance/taxIdNumber :cri-market-entry-compliance/filingDate :cri-market-entry-compliance/annualRevenue :cri-market-entry-compliance/isCompliant :cri-market-entry-compliance/entityId])
+    (:invariant "Checks numbered 1-4 are hard violations; a single fail on any of these blocks registration approval regardless of confidence score.")
+    (:meaning "governed-evaluation"))
+
+  (class :cri-market-entry-compliance/ComplianceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:cri-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :cri-market-entry-compliance/checkId)
+    (:required [:cri-market-entry-compliance/checkId :cri-market-entry-compliance/checkNumber :cri-market-entry-compliance/checkType :cri-market-entry-compliance/result :cri-market-entry-compliance/evaluatedAt :cri-market-entry-compliance/confidence :cri-market-entry-compliance/registrationId])
+    (:invariant "A FilingDraft with isSubmitted=true must have at least one linked LocalContentRule with isEnforced=true.")
+    (:meaning "governed-draft"))
+
+  (class :cri-market-entry-compliance/FilingDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:cri-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :cri-market-entry-compliance/draftId)
+    (:required [:cri-market-entry-compliance/draftId :cri-market-entry-compliance/targetBody :cri-market-entry-compliance/draftContent :cri-market-entry-compliance/isSubmitted :cri-market-entry-compliance/revisionCount :cri-market-entry-compliance/entityId])
+    (:invariant "minimumLocalRatio must be between 0.0 and 1.0 inclusive; effectiveDate must precede any filing that references this rule.")
+    (:meaning "governed-regulation"))
+
+  (class :cri-market-entry-compliance/LocalContentRule
+    (:extends [:kotoba/Resource])
+    (:implements [:cri-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :cri-market-entry-compliance/ruleId)
+    (:required [:cri-market-entry-compliance/ruleId :cri-market-entry-compliance/ruleCode :cri-market-entry-compliance/minimumLocalRatio :cri-market-entry-compliance/applicableSectors :cri-market-entry-compliance/effectiveDate :cri-market-entry-compliance/isEnforced :cri-market-entry-compliance/draftId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A regulatory rule governing local-content requirements for government contracts in Costa Rica."))
+
+  (relation :cri-market-entry-compliance/operatorHasRegistration
+    (:from :cri-market-entry-compliance/OperatorEntity)
+    (:to :cri-market-entry-compliance/ProcurementRegistration)
+    (:foreign-key :cri-market-entry-compliance/entityId))
+
+  (relation :cri-market-entry-compliance/operatorHasTaxRegistration
+    (:from :cri-market-entry-compliance/OperatorEntity)
+    (:to :cri-market-entry-compliance/TaxRegistration)
+    (:foreign-key :cri-market-entry-compliance/entityId))
+
+  (relation :cri-market-entry-compliance/registrationEvaluatedByCheck
+    (:from :cri-market-entry-compliance/ProcurementRegistration)
+    (:to :cri-market-entry-compliance/ComplianceCheck)
+    (:foreign-key :cri-market-entry-compliance/registrationId))
+
+  (relation :cri-market-entry-compliance/operatorDraftsFiling
+    (:from :cri-market-entry-compliance/OperatorEntity)
+    (:to :cri-market-entry-compliance/FilingDraft)
+    (:foreign-key :cri-market-entry-compliance/entityId))
+
+  (relation :cri-market-entry-compliance/filingSubjectToRule
+    (:from :cri-market-entry-compliance/FilingDraft)
+    (:to :cri-market-entry-compliance/LocalContentRule)
+    (:foreign-key :cri-market-entry-compliance/draftId))
+
+  (action :cri-market-entry-compliance/register-operator-entity
+    (:target :cri-market-entry-compliance/OperatorEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new operator entity record with legal name, cédula jurídica, and registration type."))
+
+  (action :cri-market-entry-compliance/submit-sicop-registration
+    (:target :cri-market-entry-compliance/ProcurementRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "File a new procurement registration with SICOP and set status to pending."))
+
+  (action :cri-market-entry-compliance/evaluate-compliance-check
+    (:target :cri-market-entry-compliance/ComplianceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a single governor compliance check against a registration and record the result."))
+
+  (action :cri-market-entry-compliance/draft-filing-for-body
+    (:target :cri-market-entry-compliance/FilingDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a new filing draft targeting a specific government body for the operator."))
+
+  (action :cri-market-entry-compliance/update-local-content-rule
+    (:target :cri-market-entry-compliance/LocalContentRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the minimum local-content ratio or enforcement status of a regulatory rule."))
+
+)
