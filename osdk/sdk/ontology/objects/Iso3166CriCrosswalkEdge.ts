@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FilingDraft } from './FilingDraft.js';
+import type { Iso3166CriConceptNode } from './Iso3166CriConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LocalContentRule {
+export namespace Iso3166CriCrosswalkEdge {
   export type PropertyKeys =
-    | 'applicableSectors'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'draftId'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
-    | 'minimumLocalRatio'
-    | 'ruleCode'
-    | 'ruleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly filingDraft: $SingleLinkAccessor<FilingDraft>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166CriConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableSectors'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicableSectors: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,9 @@ export namespace LocalContentRule {
     /**
      *   property status: active
      *
-     *   display name: 'DraftId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly draftId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveDate'
-     */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace LocalContentRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'MappingRelation'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumLocalRatio'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minimumLocalRatio: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly ruleId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace LocalContentRule {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LocalContentRule, LocalContentRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166CriCrosswalkEdge, Iso3166CriCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
-  > = $Osdk.Instance<LocalContentRule, OPTIONS, K>;
+    K extends keyof Iso3166CriCrosswalkEdge.Props = keyof Iso3166CriCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166CriCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
+    K extends keyof Iso3166CriCrosswalkEdge.Props = keyof Iso3166CriCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LocalContentRule extends $ObjectTypeDefinition {
+export interface Iso3166CriCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LocalContentRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Iso3166CriCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LocalContentRule.ObjectSet;
-    props: LocalContentRule.Props;
-    linksType: LocalContentRule.Links;
-    strictProps: LocalContentRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'LocalContentRule';
-    description: 'A regulatory rule governing local-content requirements for government contracts in Costa Rica.';
-    displayName: 'Local-Content Rule';
+    objectSet: Iso3166CriCrosswalkEdge.ObjectSet;
+    props: Iso3166CriCrosswalkEdge.Props;
+    linksType: Iso3166CriCrosswalkEdge.Links;
+    strictProps: Iso3166CriCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166CriCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-CRI concepts to external registries.';
+    displayName: 'ISO3166-CRI Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      filingDraft: $ObjectMetadata.Link<FilingDraft, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166CriConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableSectors'
+       *   display name: 'CanonicalTargetId'
        */
-      applicableSectors: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,9 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DraftId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      draftId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveDate'
-       */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'MappingRelation'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumLocalRatio'
+       *   display name: 'OntologyVerificationState'
        */
-      minimumLocalRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'TargetConceptCode'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LocalContentRule';
+    rid: 'ri.Iso3166CriCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LocalContentRule = {
+export const Iso3166CriCrosswalkEdge = {
   type: 'object',
-  apiName: 'LocalContentRule',
+  apiName: 'Iso3166CriCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LocalContentRule',
+    rid: 'ri.Iso3166CriCrosswalkEdge',
   },
-} satisfies LocalContentRule & { internalDoNotUseMetadata: { rid: string } } as LocalContentRule;
+} satisfies Iso3166CriCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166CriCrosswalkEdge;

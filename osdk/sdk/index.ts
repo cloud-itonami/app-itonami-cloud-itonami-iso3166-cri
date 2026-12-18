@@ -1,22 +1,16 @@
-export {
-  draftFilingForBody,
-  evaluateComplianceCheck,
-  registerOperatorEntity,
-  submitSicopRegistration,
-  updateLocalContentRule,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceCheck,
-  FilingDraft,
-  LocalContentRule,
-  OperatorEntity,
-  ProcurementRegistration,
-  TaxRegistration,
+  RepositoryAnchor,
+  Iso3166CriConceptNode,
+  Iso3166CriCrosswalkEdge,
+  Iso3166CriReceipt,
+  Iso3166CriSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
